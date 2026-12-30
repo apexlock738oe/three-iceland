@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071523" />
+  <title>Three Islands AI</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="world"></canvas>
+    <div id="hud" class="hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✦</span><div><b>THREE ISLANDS</b><small>AI CIVILIZATION SIMULATOR</small></div></div>
+        <div class="top-stats"><span>◉ <b id="day">DAY 1</b></span><span>◈ <b id="population">0</b> PEOPLE</span><span class="live">● SIMULATING</span></div>
+        <button id="pauseBtn" class="icon-btn">Ⅱ</button>
+      </header>
+      <div class="island-tabs">
+        <button data-island="0" class="island-tab active"><i class="dot green"></i> ISLAND 01 <b>CHATGPT</b></button>
+        <button data-island="1" class="island-tab"><i class="dot blue"></i> ISLAND 02 <b>GEMINI</b></button>
+        <button data-island="2" class="island-tab"><i class="dot red"></i> ISLAND 03 <b>CLAUDE</b></button>
+      </div>
+      <aside class="side-panel">
+        <div class="panel-kicker">CIVILIZATION OVERVIEW</div>
+        <h2 id="islandName">Verdant Haven</h2>
+        <p id="leaderName">ChatGPT · Founder</p>
+        <div class="metric-grid">
+          <div><small>POPULATION</small><b id="popValue">12</b></div>
+          <div><small>FOOD</small><b id="foodValue">80</b></div>
+          <div><small>WOOD</small><b id="woodValue">45</b></div>
+          <div><small>KNOWLEDGE</small><b id="techValue">1</b></div>
+        </div>
+        <div class="panel-line"></div>
+        <div class="panel-kicker">RECENT DECISION</div>
+        <p id="decisionText" class="decision">The leader is observing the land and planning the first settlement.</p>
+        <button id="focusBtn" class="wide-btn">FOCUS ISLAND ↗</button>
+      </aside>
+      <section class="activity-panel">
+        <div class="activity-head"><div><span class="live-dot"></span><b>WORLD ACTIVITY</b><small>PRIVATE OBSERVER FEED</small></div><button id="clearLog">CLEAR</button></div>
+        <div id="activityLog" class="activity-log">
+          <div class="log-entry"><b class="chatgpt">CHATGPT</b><span>is surveying the island and considering where to settle.</span><time>NOW</time></div>
+        </div>
+      </section>
+      <div class="camera-help">DRAG TO ROTATE · PINCH / SCROLL TO ZOOM</div>
+      <div class="camera-controls"><button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="resetCamera">◎</button></div>
+    </div>
+    <section id="setup" class="setup-screen">
+      <div class="setup-card">
+        <div class="eyebrow">A WORLD THAT BUILDS ITSELF</div>
+        <h1>THREE<br/><em>ISLANDS</em></h1>
+        <p class="intro">Three minds. Three untouched worlds. One ocean between them.</p>
+        <div class="provider-grid">
+          <label class="provider"><span class="provider-icon green-bg">01</span><span><b>ChatGPT</b><small>Island One · OpenAI</small></span><input id="openaiKey" type="password" autocomplete="off" placeholder="OpenAI API key (sk-…)" /></label>
+          <label class="provider"><span class="provider-icon blue-bg">02</span><span><b>Gemini</b><small>Island Two · Google</small></span><input id="geminiKey" type="password" autocomplete="off" placeholder="Gemini API key" /></label>
+          <label class="provider"><span class="provider-icon red-bg">03</span><span><b>Claude</b><small>Island Three · Anthropic</small></span><input id="claudeKey" type="password" autocomplete="off" placeholder="Anthropic API key" /></label>
+        </div>
+        <label class="server-label">BACKEND SERVER URL <input id="serverUrl" value="http://localhost:8787" placeholder="https://your-server.example" /></label>
+        <button id="startBtn" class="start-btn">CREATE THE THREE WORLDS <span>→</span></button>
+        <p class="security-note">Keys are sent to your configured backend for this session. This starter keeps them in server memory only; restarting the backend clears them. Do not use a public/shared backend without adding authentication and HTTPS.</p>
+        <p id="setupError" class="error"></p>
+      </div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
